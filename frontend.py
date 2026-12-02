@@ -5,7 +5,7 @@ import pandas as pd
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-API = "http://127.0.0.1:8000"
+API = "https://remx-backend.onrender.com"
 
 st.set_page_config(
     page_title="REMX Predictive Analytics",
