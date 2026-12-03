@@ -1,4 +1,4 @@
-# REMX - Healthcare Claims Denial Predictive Analytics
+# ClaimRiskIQ - Healthcare Claims Denial Predictive Analytics
 
 ## Project Overview
 

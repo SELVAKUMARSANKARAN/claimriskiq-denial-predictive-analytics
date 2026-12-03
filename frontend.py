@@ -2,28 +2,54 @@
 import streamlit as st
 import requests
 import pandas as pd
+import time
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 API = "https://remx-backend.onrender.com"
 
 st.set_page_config(
-    page_title="REMX Predictive Analytics",
+    page_title="ClaimRiskIQ Predictive Analytics",
     layout="wide"
 )
 
-st.title("REMX")
+st.title("ClaimRiskIQ")
 st.subheader("Healthcare Claims Denial Predictive Analytics")
-st.caption("Version 1.0 | Synthetic data | Local ML PoC")
+st.caption("Version 1.0 | Synthetic data | Cloud-Deployed ML PoC")
 
-try:
-    response = requests.get(API + "/model-info", timeout=10)
-    response.raise_for_status()
-    metadata = response.json()
-except requests.RequestException:
-    st.error("Backend unavailable. Start FastAPI first.")
+def connect_backend():
+    for attempt in range(5):
+        try:
+            response = requests.get(
+                API + "/model-info",
+                timeout=30
+            )
+            response.raise_for_status()
+            return response.json()
+
+        except requests.RequestException:
+            if attempt < 4:
+                time.sleep(5)
+
+    return None
+
+
+with st.spinner(
+    "Initializing ML prediction engine. Please wait..."
+):
+    metadata = connect_backend()
+
+if metadata is None:
+    st.error(
+        "Backend temporarily unavailable. "
+        "Please click Retry Connection."
+    )
+
+    if st.button("Retry Connection"):
+        st.rerun()
+
     st.stop()
-
+    
 st.sidebar.success("Backend Connected")
 st.sidebar.write("Model:", metadata["model"])
 st.sidebar.write("Version:", metadata["version"])

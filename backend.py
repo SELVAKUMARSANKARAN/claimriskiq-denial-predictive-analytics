@@ -10,14 +10,14 @@ import json
 BASE_DIR = Path(__file__).resolve().parent
 
 model = joblib.load(
-    BASE_DIR / "models" / "remx_model.pkl"
+    BASE_DIR / "models" / "claimriskiq_model.pkl"
 )
 
 with open(BASE_DIR / "models" / "model_metadata.json") as f:
     metadata = json.load(f)
 
 app = FastAPI(
-    title="REMX Denial Predictive Analytics",
+    title="ClaimRiskIQ Denial Predictive Analytics",
     version="1.0"
 )
 
@@ -55,7 +55,7 @@ def predict_claims(claims):
 def health():
     return {
         "status": "healthy",
-        "application": "REMX",
+        "application": "ClaimRiskIQ",
         "model": metadata["model"]
     }
 

@@ -1,5 +1,5 @@
 {
-    "project": "REMX",
+    "project": "ClaimRiskIQ",
     "version": "1.0",
     "model": "Naive Bayes",
     "features": [
