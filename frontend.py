@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
-API = "https://remx-backend.onrender.com"
+API = "https://claimriskiq-denial-predictive-analytics.onrender.com"
 
 st.set_page_config(
     page_title="ClaimRiskIQ Predictive Analytics",
